@@ -546,6 +546,8 @@ focus_tree = {
 			country_event = {
 				id = sapek.8
 			}
+			custom_effect_tooltip = rozdzielacz_efektow
+			custom_effect_tooltip = budget_subtract_1
 		}
 	}
 	
@@ -599,16 +601,27 @@ focus_tree = {
 		cost = 2
 		
 		completion_reward = {
-			remove_ideas = SAP_ravaged_country
-			add_timed_idea = {
-				idea = SAP_ravaged_country_2
-				days = 120				
+			if = {
+				limit = {
+					has_idea = SAP_ravaged_country
+				}
+				remove_ideas = SAP_ravaged_country
+				add_timed_idea = {
+					idea = SAP_ravaged_country_2
+					days = 120				
+				}				
 			}
-			random_owned_state = {
+			1127 = {
 				add_extra_state_shared_building_slots = 1
+				add_dynamic_modifier = {
+					modifier = SAP_small_order_chapter
+				}				
 			}
-			random_owned_state = {
+			300 = {
 				add_extra_state_shared_building_slots = 1
+				add_dynamic_modifier = {
+					modifier = SAP_small_order_chapter
+				}					
 			}
 			custom_effect_tooltip = SAP_insanity_tooltip			
 			hidden_effect = {
@@ -645,7 +658,7 @@ focus_tree = {
 		completion_reward = {
 			country_event = {
 				id = sapek.9
-				}
+			}
 		}
 	}
 	
@@ -672,15 +685,12 @@ focus_tree = {
 				remove_idea = trade_regulated			
 				add_idea = trade_minimal
 			}
-			swap_ideas = {
-				remove_idea = SAP_feudal_extortion			
-				add_idea = SAP_feudal_extortion_2
-			}
 			add_equipment_to_stockpile = {
 				type = melee_equipment_1
 				amount = 500
 				producer = SAP
 			}
+			add_cic = 500
 			custom_effect_tooltip = SAP_insanity_tooltip			
 			hidden_effect = {
 				subtract_from_variable = {
@@ -773,7 +783,12 @@ focus_tree = {
 		cost = 2
 		
 		completion_reward = {
-
+			add_ideas = SAP_order_priviliges
+			add_popularity = {
+				ideology = reactionary
+				popularity = 0.025
+			}
+			add_stability = -0.05
 		}
 	}
 	
@@ -873,19 +888,31 @@ focus_tree = {
 			random_owned_state = {
 				add_extra_state_shared_building_slots = 1
 			}
-				269 = {
-					add_building_construction = {
-						type = infrastructure
-						level = 2
-						instant_build = yes
-					}
+			269 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
 				}
+				add_dynamic_modifier = {
+					modifier = SAP_small_scoiatael_presence
+				}
+			}
+			300 = {
+				add_dynamic_modifier = {
+					modifier = SAP_small_scoiatael_presence
+				}
+			}
 			custom_effect_tooltip = SAP_sanity_tooltip			
 			hidden_effect = {
 				add_to_variable = {
 					var = sapek_sanity
 					value = 5
 				}
+			}
+			add_popularity = {
+				ideology = squattism
+				popularity = 0.02
 			}
 		}
 	}
@@ -911,7 +938,7 @@ focus_tree = {
 		completion_reward = {
 			country_event = {
 				id = sapek.10
-				}
+			}
 		}
 	}
 	
@@ -937,11 +964,7 @@ focus_tree = {
 			swap_ideas = {
 				remove_idea = trade_regulated			
 				add_idea = trade_promoted
-				}
-			swap_ideas = {
-				remove_idea = SAP_syndicate_coin		
-				add_idea = SAP_syndicate_coin_2
-				}
+			}
 			custom_effect_tooltip = SAP_sanity_tooltip			
 			hidden_effect = {
 				add_to_variable = {
@@ -1530,13 +1553,13 @@ focus_tree = {
 				limit = { has_completed_focus = SAP_vrihedd_brigade }
 					country_event = {
 						id = sapek.13
-						}
+					}
 				}
 			else_if = {
 				limit = { has_completed_focus = SAP_order_of_white_rose }
 					country_event = {
 						id = sapek.12
-						}
+					}
 				}
 		}
 	}
@@ -1849,8 +1872,8 @@ focus_tree = {
 		
 		completion_reward = {
 			swap_ideas = {
-				remove_idea = minorities_hidden_oppresion
-				add_idea = minorities_multiculturalism
+				remove_idea = minorities_recognition
+				add_idea = minorities_equal_rights
 			}
 		}
 	}
@@ -2052,8 +2075,8 @@ focus_tree = {
 		
 		completion_reward = {
 			swap_ideas = {
-				remove_idea = minorities_hidden_oppresion
-				add_idea = minorities_system_oppresion
+				remove_idea = minorities_recognition
+				add_idea = minorities_hidden_oppresion
 			}
 		}
 	}
@@ -3384,7 +3407,23 @@ focus_tree = {
 		cost = 1
 		
 		completion_reward = {
-
+			272 = {
+				remove_building = {
+					type = infrastructure
+					level = 1
+				}
+				damage_building = {
+					type = infrastructure
+					damage = 2
+					repair_speed_modifier = -0.8
+				}
+				damage_building = {
+					type = industrial_complex
+					damage = 1
+					repair_speed_modifier = -0.8
+				}	
+				add_manpower = -3445			
+			}
 		}
 	}	
 

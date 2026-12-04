@@ -81,6 +81,80 @@ fiscal_decisions_category = {
 		}
 	}
 
+	setup_tax_office = {
+		visible = {
+			NOT = {
+				has_global_flag = EKS_collapsed
+				has_country_flag = unified_voivodeship
+				AND = {
+					original_tag = ATM
+					has_war_with = BBW
+				}
+				is_somsiad = yes
+				is_eurozone = yes
+				AND = {
+					original_tag = DGR
+					has_country_flag = DGR_district_wars_on
+				}
+			}
+		}
+		available = {
+			NOT = {
+				has_idea = taxes_none
+			}
+			custom_trigger_tooltip = {
+				tooltip = "Tax Efficiency not higher than 100%"
+				tax_efficiency < 1
+			}
+		}
+		state_target = yes
+		target_trigger = {
+			FROM = {
+				AND = {
+					is_core_of = ROOT
+					is_owned_and_controlled_by = ROOT
+				}
+				NOT = {
+					has_dynamic_modifier = {
+						modifier = tax_office
+					}
+				}
+			}
+		}
+		on_map_mode = map_only
+
+		days_remove = 90
+		ai_will_do = {
+			base = 100
+		}
+		complete_effect = {
+			custom_effect_tooltip = budget_subtract_100M
+			add_to_variable = {
+				budget = -100
+			}
+			get_budget_tooltip = yes
+		}
+		cancel_trigger = {
+			OR = {
+				tax_efficiency = 1
+				tax_efficiency > 1
+			}
+		}
+		remove_effect = {
+			FROM = {
+				add_dynamic_modifier = {
+					modifier = tax_office
+				}
+			}
+			ROOT = {
+				add_to_variable = {
+					upgraded_tax_eff = 0.01
+				}
+			}
+			force_update_dynamic_modifier = yes
+		}
+	}
+
 	
 	debasing_currency = {
 
@@ -112,6 +186,8 @@ fiscal_decisions_category = {
 			custom_effect_tooltip = deflation_growth_2
 		}
 	}
+
+
 
 	drukarka_robi_brrrr = {
 
