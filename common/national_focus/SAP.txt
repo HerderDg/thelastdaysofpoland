@@ -1120,12 +1120,12 @@ focus_tree = {
 		completion_reward = {
 			add_field_marshal_role = {
 				character = SAP_jacek_bartyzel
-					skill = 2
-					traits = { organisational_leader politically_connected }
-					attack_skill = 4
-					defense_skill = 2
-					planning_skill = 4
-					logistics_skill = 2
+				skill = 2
+				traits = { organisational_leader politically_connected SAP_master_of_the_order }
+				attack_skill = 4
+				defense_skill = 2
+				planning_skill = 4
+				logistics_skill = 2
 			}
 			custom_effect_tooltip = rozdzielacz_efektow
 
@@ -1264,7 +1264,7 @@ focus_tree = {
 			add_corps_commander_role = {
 				character = SAP_pazura
 				skill = 3
-				traits = { ranger trickster guerilla_fighter }
+				traits = { ranger trickster guerilla_fighter SAP_scoiatael_chieftain }
 				attack_skill = 3
 				defense_skill = 2
 				planning_skill = 2
@@ -1272,10 +1272,10 @@ focus_tree = {
 			}
 			custom_effect_tooltip = rozdzielacz_efektow
 
-			set_sub_doctrine = honor_infantry
+			set_sub_doctrine = partisan_infantry
 			add_mastery = {
 			    amount = 150
-			    sub_doctrine = honor_infantry
+			    sub_doctrine = partisan_infantry
 			}
 			custom_effect_tooltip = rozdzielacz_efektow
 
@@ -1401,7 +1401,7 @@ focus_tree = {
 		bypass = {
 		}
 		
-		x = 3
+		x = 2
 		y = 1
 		
 		cost = 1
@@ -1410,23 +1410,10 @@ focus_tree = {
 			country_event = {
 				id = sapek_wiedzmin.1 
 			}
-			custom_effect_tooltip = rozdzielacz_efektow
-			custom_effect_tooltip = SAP_witchers_unlock			
-			hidden_effect = {
-				set_country_flag = SAP_witchers_activation
-				set_country_flag = hq_zebrowski
-			}
-			add_corps_commander_role = {
-				character = SAP_zebrowski
-				traits = { commando skirmisher  }
-				skill = 2
-				attack_skill = 3
-				defense_skill = 3
-				planning_skill = 1
-				logistics_skill = 1
-			}	
+			add_potential_special_forces_tree = yes	
 		}
 	}
+
 	
 	focus = {
 		id = SAP_question_of_origin
@@ -1441,10 +1428,10 @@ focus_tree = {
 		bypass = {
 		}
 		
-		x = -1
+		x = 1
 		y = 1
 		
-		cost = 2
+		cost = 1
 		
 		completion_reward = {
 			country_event = {
@@ -1457,6 +1444,31 @@ focus_tree = {
 		id = SAP_question_of_witcher_trials
 		text_icon = WITCHER_focus_style
 		icon = SAP_question_of_witcher_trials
+		relative_position_id = SAP_question_of_origin
+		prerequisite = { focus = SAP_question_of_origin }
+		available = {
+			
+		}
+		
+		bypass = {
+		}
+		
+		x = 0
+		y = 1
+		
+		cost = 1
+		
+		completion_reward = {
+			country_event = {
+				id = sapek_wiedzmin.3
+			}		
+		}
+	}
+
+	focus = {
+		id = SAP_kaer_ravensis_castle
+		text_icon = WITCHER_focus_style
+		icon = SAP_kaer_ravensis_castle
 		relative_position_id = SAP_establish_order_of_witchers
 		prerequisite = { focus = SAP_establish_order_of_witchers }
 		available = {
@@ -1466,43 +1478,12 @@ focus_tree = {
 		bypass = {
 		}
 		
-		x = 1
+		x = -1
 		y = 1
-		
-		cost = 2
-		
-		completion_reward = {
-			country_event = {
-				id = sapek_wiedzmin.3
-			}		
-		}
-	}
-	
-	focus = {
-		id = SAP_school_of_the_wolf
-		text_icon = WITCHER_focus_style
-		icon = SAP_school_of_the_wolf
-		relative_position_id = SAP_establish_order_of_witchers
-		prerequisite = { focus = SAP_question_of_origin }
-		prerequisite = { focus = SAP_question_of_witcher_trials }
-		available = {
-			300 = {
-				is_owned_and_controlled_by = SAP
-			}
-		}
-		
-		bypass = {
-		}
-		
-		x = 0
-		y = 2
 		
 		cost = 3
 		
 		completion_reward = {
-			country_event = {
-				id = sapek_wiedzmin.4
-			}	
 			set_province_name = {
 				id = 7453
 				name = VICTORY_POINTS_7453_WITCHER
@@ -1514,17 +1495,117 @@ focus_tree = {
 					instant_build = yes
 					province = 7453
 				}
+				add_dynamic_modifier = {
+					modifier = SAP_witcher_school_mod
+				}				
 			}
 		}
+	}	
+	focus = {
+		id = SAP_ascension_ceremony
+		text_icon = WITCHER_focus_style
+		icon = SAP_ascension_ceremony
+		relative_position_id = SAP_kaer_ravensis_castle
+		prerequisite = { focus = SAP_kaer_ravensis_castle }
+		available = {
+			has_completed_focus = SAP_question_of_witcher_trials
+		}
+		
+		bypass = {
+		}
+		
+		x = 0
+		y = 1
+		
+		cost = 1
+		
+		completion_reward = {
+			hidden_effect = {
+				set_country_flag = SAP_witchers_activation
+				set_country_flag = hq_zebrowski
+			}
+			add_corps_commander_role = {
+				character = SAP_zebrowski
+				traits = { commando skirmisher witcher }
+				skill = 2
+				attack_skill = 3
+				defense_skill = 3
+				planning_skill = 1
+				logistics_skill = 1
+			}
+			add_command_power = 25
+		}
 	}
+
+	
+	focus = {
+		id = SAP_school_of_the_wolf
+		text_icon = WITCHER_focus_style
+		icon = SAP_school_of_the_wolf
+		relative_position_id = SAP_establish_order_of_witchers
+		prerequisite = { focus = SAP_ascension_ceremony }
+		prerequisite = { focus = SAP_question_of_witcher_trials }
+		available = {
+			300 = {
+				is_owned_and_controlled_by = SAP
+			}
+		}
+		
+		bypass = {
+		}
+		
+		x = 0
+		y = 3
+		
+		cost = 1
+		
+		completion_reward = {
+			country_event = {
+				id = sapek_wiedzmin.4
+			}			
+			set_country_flag = SAP_witchers_activation
+
+			custom_effect_tooltip = rozdzielacz_efektow
+			custom_effect_tooltip = SAP_witchers_unlock				
+		}
+	}
+
+	focus = {
+		id = SAP_mandatory_larp
+		text_icon = WITCHER_focus_style
+		icon = SAP_mandatory_larp
+		relative_position_id = SAP_vrihedd_brigade
+		prerequisite = { 
+			focus = SAP_vrihedd_brigade	 
+			focus = SAP_order_of_white_rose 
+		}
+		available = {
+		
+		}
+		
+		bypass = {
+		}
+		
+		x = -1
+		y = 1
+		
+		cost = 2
+		
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = training_battle
+				add_idea = training_basic
+			}
+			army_experience = 100
+		}
+	}	
 	
 	focus = {
 		id = SAP_of_monsters_and_men
 		text_icon = WITCHER_focus_style
 		icon = SAP_of_monsters_and_men
 		relative_position_id = SAP_vrihedd_brigade
-		prerequisite = { focus = SAP_vrihedd_brigade
-						 focus = SAP_order_of_white_rose }
+		prerequisite = { focus = SAP_mandatory_larp }
 		prerequisite = { focus = SAP_school_of_the_wolf }
 		available = {
 		
@@ -1539,7 +1620,6 @@ focus_tree = {
 		cost = 2
 		
 		completion_reward = {
-			army_experience = 100
 			add_tech_bonus = {
 				name = SAP_of_monsters_and_men
 				bonus = 0.5
@@ -1698,12 +1778,22 @@ focus_tree = {
 				id = SAP_power_balance
 				value = 0.1
 			}
+			if = {
+				limit = {
+					NOT = {
+						has_subdoctrine_in_track = operations
+					}
+				}
+				set_doctrine = partisan_operations
+			}
+			else = {
+				army_experience = 100
+			}
 			add_mastery = {
 			    amount = 100
 			    folder = land
-			    sub_doctrine = honor_operations
-			}
-			army_experience = 100			
+				track = operations
+			}	
 		}
 	}
 	
@@ -1910,12 +2000,22 @@ focus_tree = {
 				id = SAP_power_balance
 				value = -0.1
 			}
+			if = {
+				limit = {
+					NOT = {
+						has_subdoctrine_in_track = operations
+					}
+				}
+				set_doctrine = honor_operations
+			}
+			else = {
+				army_experience = 100
+			}
 			add_mastery = {
 			    amount = 100
 			    folder = land
-			    sub_doctrine = honor_operations
+				track = operations
 			}
-			army_experience = 100	
 		}
 	}
 	
