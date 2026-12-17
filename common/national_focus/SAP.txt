@@ -1784,7 +1784,7 @@ focus_tree = {
 						has_subdoctrine_in_track = operations
 					}
 				}
-				set_doctrine = partisan_operations
+				set_sub_doctrine = partisan_operations
 			}
 			else = {
 				army_experience = 100
@@ -2006,7 +2006,7 @@ focus_tree = {
 						has_subdoctrine_in_track = operations
 					}
 				}
-				set_doctrine = honor_operations
+				set_sub_doctrine = honor_operations
 			}
 			else = {
 				army_experience = 100
@@ -2256,7 +2256,7 @@ focus_tree = {
 		cost = 3
 		
 		completion_reward = {
-			add_stability = 0.1
+			add_stability = 0.05
 			302 = { set_state_name = STATE_302_SAP }
 			576 = { set_state_name = STATE_576_SAP }
 			577 = { set_state_name = STATE_577_SAP }
@@ -2316,7 +2316,10 @@ focus_tree = {
 		cost = 3
 		
 		completion_reward = {
-
+			add_popularity = {
+				ideology = euroliberalism
+				popularity = 0.075
+			}			
 		}
 	}	
 	
@@ -2329,8 +2332,27 @@ focus_tree = {
 
 		available = {
 		  	302 = { is_controlled_by = SAP }
-		  	NOT = { has_war = yes }
-			has_country_flag = unified_voivodeship
+			if = {
+				limit = {
+					SAP = {
+						is_ai = no
+					}
+				}
+				NOT = {
+					has_war_with = WML
+					has_war_with = KRS
+					has_war_with = POG
+					has_war_with = RUT
+				}				
+			}
+			else_if = {
+				limit = {
+					SAP = {
+						is_ai = yes
+					}
+				}
+				has_country_flag = unified_voivodeship
+			}
 		}
 		
 		bypass = {
@@ -2383,8 +2405,12 @@ focus_tree = {
 
 		available = {
 			302 = { is_controlled_by = SAP }
-			has_war = no
-			has_country_flag = unified_voivodeship
+			NOT = {
+				has_war_with = WML
+				has_war_with = KRS
+				has_war_with = POG
+				has_war_with = RUT
+			}
 		}
 		
 		bypass = {
@@ -2393,13 +2419,13 @@ focus_tree = {
 		x = 2
 		y = 1
 		
-		cost = 3
+		cost = 1
 		
 		completion_reward = {
 			country_event = { 
 				id = sapek_war.6
 			}
-			#todo - odblokowuje tutaj decyzje bałuckie
+			unlock_decision_category_tooltip = Zona_category
 		}
 	}
 	
