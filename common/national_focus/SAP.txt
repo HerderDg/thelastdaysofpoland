@@ -1484,11 +1484,11 @@ focus_tree = {
 		cost = 3
 		
 		completion_reward = {
-			set_province_name = {
-				id = 7453
-				name = VICTORY_POINTS_7453_WITCHER
-			}
 			300 = {
+				set_province_name = {
+					id = 7453
+					name = VICTORY_POINTS_7453_WITCHER
+				}				
 				add_building_construction = {
 					type = bunker
 					level = 3
@@ -2376,11 +2376,11 @@ focus_tree = {
 				}
 			}
 			set_capital = {state = 302}
-			set_province_name = {
-				id = 11520
-				name = VICTORY_POINTS_11520_SAP
-			}
 			302 = {
+				set_province_name = {
+					id = 11520
+					name = VICTORY_POINTS_11520_SAP
+				}				
 				remove_building = {
 					type = landmark_lodz_manufaktura
 					level = 1
@@ -2531,8 +2531,8 @@ focus_tree = {
 		prerequisite = { focus = SAP_war_of_daggers }
 
 		available = {
-		  236 = { is_controlled_by = SAP }
-		  NOT = { has_war = yes }
+			236 = { is_controlled_by = SAP }
+			NOT = { has_war = yes }
 		}
 		
 		bypass = {
@@ -2547,7 +2547,6 @@ focus_tree = {
 			country_event = {
 				id = sapek_war.11
 			}
-			custom_effect_tooltip = SAP_insanity_tooltip	
 			add_tech_bonus = {
 				bonus = 0.5
 				uses = 1
@@ -2583,18 +2582,22 @@ focus_tree = {
 			if = {
 				limit = {
 					SAP = {
-						has_character = KRS_krzysztof_rutkowski
+						has_character = RUT_krzysztof_rutkowski
 					}
 				}
 				add_trait = {
-					character = KRS_krzysztof_rutkowski
+					character = RUT_krzysztof_rutkowski
 					trait = commando
+				}
+				add_trait = {
+					character = RUT_krzysztof_rutkowski
+					trait = royal_loyal
 				}
 			}
 			if = {
 				limit = {
 					SAP = {
-						NOT = { has_character = KRS_krzysztof_rutkowski }
+						NOT = { has_character = RUT_krzysztof_rutkowski }
 					}
 				}
 				every_possible_country = {
@@ -2603,6 +2606,10 @@ focus_tree = {
 						limit = { is_character = KRS_jakimowicz }
 						set_nationality = SAP
 					}
+				}
+				add_trait = {
+					character = RUT_krzysztof_rutkowski
+					trait = royal_loyal
 				}
 			}						
 			if = {
@@ -2677,9 +2684,26 @@ focus_tree = {
 		x = 1
 		y = 1
 		
-		cost = 3
+		cost = 2
 		
 		completion_reward = {
+			every_possible_country = {
+				limit = { has_character = POG_dr_ebrantil }
+				random_character = {
+					limit = { is_character = POG_dr_ebrantil }
+					set_nationality = SAP
+				}
+			}
+			add_tech_bonus = {
+				name = SAP_greatest_alchemist
+				bonus = 0.5
+				uses = 1
+				category = hospital_tech
+			}
+			add_breakthrough_points = {
+				specialization = specialization_nuclear
+				value = 1
+			}			
 			if = {
 				limit = {
 					is_power_balance_in_range = {
@@ -2687,8 +2711,8 @@ focus_tree = {
 					    range > SAP_balance_range
 					}
 				}
-				add_stability = 0.15
-				add_political_power = 100
+				add_stability = -0.1
+				add_political_power = -100
 			}
 			if = {
 				limit = {
@@ -2697,12 +2721,13 @@ focus_tree = {
 					    range < SAP_balance_range
 					}
 				}
-				every_possible_country = {
-					limit = { has_character = POG_dr_ebrantil }
-					random_character = {
-						limit = { is_character = POG_dr_ebrantil }
-						set_nationality = SAP
-					}
+				add_stability = -0.05
+			}
+			custom_effect_tooltip = SAP_insanity_tooltip	
+			hidden_effect = {
+				subtract_from_variable = {
+					var = sapek_sanity
+					value = 10
 				}
 			}			
 		}
@@ -2742,38 +2767,38 @@ focus_tree = {
 		completion_reward = {
 			if = {
 				limit = { country_exists = ZHP }
-					declare_war_on = {
-						target = ZHP
-						type = voivodeship_war 
-						}
+				declare_war_on = {
+					target = ZHP
+					type = voivodeship_war 
+				}
 			}
 			if = {
 				limit = { country_exists = BBW }
-					declare_war_on = {
-						target = BBW
-						type = voivodeship_war 
-						}
+				declare_war_on = {
+					target = BBW
+					type = voivodeship_war 
+				}
 			}
 			if = {
 				limit = { country_exists = ZYD }
-					declare_war_on = {
-						target = ZYD
-						type = voivodeship_war 
-						}
+				declare_war_on = {
+					target = ZYD
+					type = voivodeship_war 
+				}
 			}
 			if = {
 				limit = { country_exists = LKS }
-					declare_war_on = {
-						target = LKS
-						type = voivodeship_war 
-						}
+				declare_war_on = {
+					target = LKS
+					type = voivodeship_war 
+				}
 			}
 			if = {
 				limit = { country_exists = TIG }
-					declare_war_on = {
-						target = TIG
-						type = voivodeship_war 
-						}
+				declare_war_on = {
+					target = TIG
+					type = voivodeship_war 
+				}
 			}						
 		}
 	}
@@ -2888,8 +2913,8 @@ focus_tree = {
 		prerequisite = { focus = SAP_southern_campaign }
 
 		available = {
-		  341 = { is_controlled_by = SAP }
-		  NOT = { has_war = yes }
+			341 = { is_controlled_by = SAP }
+			NOT = { has_war = yes }
 		}
 		
 		bypass = {
@@ -4442,7 +4467,11 @@ focus_tree = {
 		cost = 1
 		
 		completion_reward = {
-
+			unlock_decision_tooltip = {
+			    decision = SAP_thanedd_balutite_mine
+			    show_effect_tooltip = yes
+			    show_modifiers = yes
+			}
 		}
 	}
 	
@@ -4455,7 +4484,7 @@ focus_tree = {
 
 
 		available = {
-
+			has_country_flag = SAP_ready_for_conjunction
 		}
 		
 		bypass = {
@@ -4492,7 +4521,7 @@ focus_tree = {
 		cost = 1
 		
 		completion_reward = {
-
+			set_country_flag = SAP_conjunction_happened
 		}
 	}
 	
@@ -4504,8 +4533,7 @@ focus_tree = {
 		#icon = SAP_first_landing
 
 		available = {
-			has_completed_focus = SAP_conjunction
-
+			has_country_flag = SAP_conjunction_happened
 		}
 		
 		bypass = {
